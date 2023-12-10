@@ -43,4 +43,20 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
+  void errorLogInMessage(String errorMessage) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+            backgroundColor: Colors.red,
+            title: Center(
+              child: Text(
+                errorMessage,
+                style: const TextStyle(color: Colors.white),
+              ),
+            ));
+      },
+    );
+  }
+
 }

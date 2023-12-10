@@ -18,4 +18,29 @@ class _LoginPageState extends State<LoginPage> {
 
   final passwordController = TextEditingController();
 
+  void signUserIn() async {
+    // try sign in
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+          email: emailController.text, password: passwordController.text);
+      // ignore: use_build_context_synchronously
+    } on FirebaseAuthException catch (e) {
+      // Pop the loading circles
+      // ignore: use_build_context_synchronously
+      // Catch errors with messages to users
+      switch (e.code) {
+        case 'user-not-found':
+          errorLogInMessage(
+              "There is no account with the listing information. Please try again or create a new account!");
+        case 'invalid-email':
+          errorLogInMessage("Invalid email. Please check email again!");
+        case 'user-disabled':
+          errorLogInMessage(
+              "Your account is locked. Please contact the admin for more!");
+        case 'wrong-password':
+          errorLogInMessage("Invalid password for existed account");
+      }
+    }
+  }
+
 }

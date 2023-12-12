@@ -18,4 +18,26 @@ class _RegisterPageState extends State<RegisterPage> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
+  void signUserUp() async {
+    // try creating new user
+    try {
+      if (passwordController.text == confirmPasswordController.text) {
+        await FirebaseAuth.instance.createUserWithEmailAndPassword(
+            email: emailController.text, password: passwordController.text);
+      } else {
+        errorLogInMessage("Passwords don't match");
+        return;
+      }
+
+      // try creating the user
+      // ignore: use_build_context_synchronously
+    } on FirebaseAuthException catch (e) {
+      // Pop the loading circles
+      // ignore: use_build_context_synchronously
+      Navigator.pop(context);
+      // Catch errors with messages to users
+      errorLogInMessage(e.code);
+    }
+  }
+
 }

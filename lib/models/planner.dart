@@ -116,4 +116,12 @@ class Planner extends ChangeNotifier {
     notifyListeners();
   }
 
+  double totalCaloriesCount() {
+    double totalCalories = 0;
+    for (int i = 0; i < _planner.length; i++) {
+      totalCalories += _planner[i].calories;
+    }
+    return totalCalories;
+  }
+
 }

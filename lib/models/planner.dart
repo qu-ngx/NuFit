@@ -102,4 +102,12 @@ class Planner extends ChangeNotifier {
   List<Food> get foodList => _foodList;
   List<Food> get planner => _planner;
 
+  // add to meal planner
+  void addToMealPlanner(Food foodItem, int quantity) {
+    for (int i = 0; i < quantity; i++) {
+      _planner.add(foodItem);
+    }
+    notifyListeners();
+  }
+
 }

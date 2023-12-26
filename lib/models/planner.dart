@@ -110,4 +110,10 @@ class Planner extends ChangeNotifier {
     notifyListeners();
   }
 
+  // remove from meal planner
+  void removeFromMealPlanner(Food food) {
+    _planner.remove(food);
+    notifyListeners();
+  }
+
 }

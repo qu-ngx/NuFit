@@ -132,4 +132,12 @@ class Planner extends ChangeNotifier {
     return totalFat;
   }
 
+  double totalProteinsCount() {
+    double totalProteins = 0;
+    for (int i = 0; i < _planner.length; i++) {
+      totalProteins += _planner[i].proteins;
+    }
+    return totalProteins;
+  }
+
 }

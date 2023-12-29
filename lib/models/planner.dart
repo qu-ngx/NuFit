@@ -140,4 +140,12 @@ class Planner extends ChangeNotifier {
     return totalProteins;
   }
 
+  double totalCarbsCount() {
+    double totalCarbs = 0;
+    for (int i = 0; i < _planner.length; i++) {
+      totalCarbs += _planner[i].carbs;
+    }
+    return totalCarbs;
+  }
+
 }

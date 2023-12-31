@@ -165,4 +165,12 @@ class Planner extends ChangeNotifier {
     return null;
   }
 
+  // Show the Food in AI camera
+  showTheFood(String? label) {
+    for (int i = 0; i < _foodList.length; i++) {
+      if (label == _foodList[i].label) {
+        return _foodList[i];
+      }
+    }
+  }
 }

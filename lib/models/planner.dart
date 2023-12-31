@@ -148,4 +148,12 @@ class Planner extends ChangeNotifier {
     return totalCarbs;
   }
 
+  double totalFibersCount() {
+    double totalFibers = 0;
+    for (int i = 0; i < _planner.length; i++) {
+      totalFibers += _planner[i].fibers;
+    }
+    return totalFibers;
+  }
+
 }

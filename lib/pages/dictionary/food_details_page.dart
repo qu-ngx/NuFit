@@ -1,0 +1,12 @@
+import 'package:nufit/components/button.dart';
+import 'package:nufit/models/food.dart';
+import 'package:nufit/models/planner.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+class FoodDetailsPage extends StatefulWidget {
+  final Food food;
+
+  const FoodDetailsPage({super.key, required this.food});
+
+}

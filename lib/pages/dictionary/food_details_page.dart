@@ -26,4 +26,11 @@ class _FoodDetailsPageState extends State<FoodDetailsPage> {
     });
   }
 
+  // increment quantity
+  void incrementQuantity() {
+    setState(() {
+      quantityCount++;
+    });
+  }
+
 }

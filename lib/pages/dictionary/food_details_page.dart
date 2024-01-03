@@ -12,3 +12,9 @@ class FoodDetailsPage extends StatefulWidget {
   @override
   State<FoodDetailsPage> createState() => _FoodDetailsPageState();
 }
+
+class _FoodDetailsPageState extends State<FoodDetailsPage> {
+  // quantity here is gram (quantityCount * 100)
+  int quantityCount = 0;
+
+}

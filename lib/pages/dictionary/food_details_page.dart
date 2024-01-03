@@ -17,4 +17,13 @@ class _FoodDetailsPageState extends State<FoodDetailsPage> {
   // quantity here is gram (quantityCount * 100)
   int quantityCount = 0;
 
+  // decrement quantity
+  void decrementQuantity() {
+    setState(() {
+      if (quantityCount > 0) {
+        quantityCount--;
+      }
+    });
+  }
+
 }

@@ -9,4 +9,6 @@ class FoodDetailsPage extends StatefulWidget {
 
   const FoodDetailsPage({super.key, required this.food});
 
+  @override
+  State<FoodDetailsPage> createState() => _FoodDetailsPageState();
 }

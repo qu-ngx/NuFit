@@ -33,4 +33,42 @@ class _FoodDetailsPageState extends State<FoodDetailsPage> {
     });
   }
 
+  // add to Meal Planner
+  void addToMealPlanner() {
+    // only add to meal planner when there is actually a thing in a meal planner
+    if (quantityCount > 0) {
+      // get access to the meal planener
+      final planner = context.read<Planner>();
+
+      // add to the meal planner
+      planner.addToMealPlanner(widget.food, quantityCount);
+
+      // let user know it was successful
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          content: const Text(
+            "Successfully added to your meal planner",
+            textAlign: TextAlign.center,
+          ),
+          actions: [
+            //okay button
+            IconButton(
+                onPressed: () {
+                  // Pop once to remove dialog box
+                  Navigator.pop(context);
+
+                  // Pop again to go previous screen
+                  Navigator.pop(context);
+                },
+                icon: const Icon(
+                  Icons.done,
+                  color: Colors.black,
+                )),
+          ],
+        ),
+      );
+    }
+  }
+
 }

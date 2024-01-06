@@ -10,3 +10,6 @@ class DictPage extends StatefulWidget {
   @override
   State<DictPage> createState() => _DictPageState();
 }
+
+class _DictPageState extends State<DictPage> {
+}

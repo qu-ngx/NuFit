@@ -7,4 +7,6 @@ import 'package:provider/provider.dart';
 class DictPage extends StatefulWidget {
   const DictPage({super.key});
 
+  @override
+  State<DictPage> createState() => _DictPageState();
 }

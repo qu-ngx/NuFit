@@ -15,4 +15,12 @@ class MealPlannerPage extends StatefulWidget {
 }
 
 class _MealPlannerPageState extends State<MealPlannerPage> {
+  void navigateToInnerPlanner(BuildContext context) {
+    // Access the models of food
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const InnerMealPlanner()),
+    );
+  }
+
 }

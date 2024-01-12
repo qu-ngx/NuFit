@@ -13,3 +13,6 @@ class MealPlannerPage extends StatefulWidget {
   @override
   State<MealPlannerPage> createState() => _MealPlannerPageState();
 }
+
+class _MealPlannerPageState extends State<MealPlannerPage> {
+}

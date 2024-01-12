@@ -23,4 +23,9 @@ class _MealPlannerPageState extends State<MealPlannerPage> {
     );
   }
 
+  Future caloriesCountPercentGet() async {
+    // ignore: unused_local_variable
+    final planner = context.read<Planner>();
+  }
+
 }

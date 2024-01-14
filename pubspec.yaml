@@ -8,6 +8,7 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.2
+  tflite_flutter: ^0.10.4 
   image: ^4.0.17
   firebase_auth: ^4.16.0
   google_fonts: ^6.1.0

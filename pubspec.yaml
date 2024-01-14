@@ -25,5 +25,6 @@ flutter:
   uses-material-design: true 
   assets:
    - assets/icons/
+   - assets/models/
    - assets/images/
    - assets/splash/

@@ -37,4 +37,10 @@ class FoodDetection {
         await Interpreter.fromAsset(_modelPath, options: interpreterOptions);
   }
 
+  Future<void> _loadLabels() async {
+    log('Loading labels...');
+    final labelsRaw = await rootBundle.loadString(_labelPath);
+    _labels = labelsRaw.split('\n');
+  }
+
 }

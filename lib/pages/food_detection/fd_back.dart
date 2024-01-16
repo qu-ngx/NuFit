@@ -12,4 +12,10 @@ class FoodDetection {
   Interpreter? _interpreter;
   List<String>? _labels;
 
+  FoodDetection() {
+    _loadModel();
+    _loadLabels();
+    log('Done.');
+  }
+
 }

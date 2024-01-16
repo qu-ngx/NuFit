@@ -18,4 +18,23 @@ class FoodDetection {
     log('Done.');
   }
 
+  Future<void> _loadModel() async {
+    log('Loading interpreter options...');
+    final interpreterOptions = InterpreterOptions();
+
+    // Use XNNPACK Delegate
+    if (Platform.isAndroid) {
+      interpreterOptions.addDelegate(XNNPackDelegate());
+    }
+
+    // Use Metal Delegate
+    if (Platform.isIOS) {
+      interpreterOptions.addDelegate(GpuDelegate());
+    }
+
+    log('Loading interpreter...');
+    _interpreter =
+        await Interpreter.fromAsset(_modelPath, options: interpreterOptions);
+  }
+
 }

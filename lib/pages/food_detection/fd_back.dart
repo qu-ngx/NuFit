@@ -43,4 +43,87 @@ class FoodDetection {
     _labels = labelsRaw.split('\n');
   }
 
+  Uint8List analyseImage(String imagePath) {
+    log('Analysing image...');
+    // Reading image bytes from file
+    final imageData = File(imagePath).readAsBytesSync();
+
+    // Decoding image
+    final image = img.decodeImage(imageData);
+
+    // Resizing image fpr model, [300, 300]
+    final imageInput = img.copyResize(
+      image!,
+      width: 300,
+      height: 300,
+    );
+
+    // Creating matrix representation, [300, 300, 3]
+    final imageMatrix = List.generate(
+      imageInput.height,
+      (y) => List.generate(
+        imageInput.width,
+        (x) {
+          final pixel = imageInput.getPixel(x, y);
+          return [pixel.r, pixel.g, pixel.b];
+        },
+      ),
+    );
+
+    final output = _runInference(imageMatrix);
+
+    // Process Tensors from the output
+    final scoresTensor = output[0].first as List<double>;
+    final boxesTensor = output[1].first as List<List<double>>;
+    final classesTensor = output[3].first as List<double>;
+
+    log('Processing outputs...');
+
+    // Process bounding boxes
+    final List<List<int>> locations = boxesTensor
+        .map((box) => box.map((value) => ((value * 300).toInt())).toList())
+        .toList();
+
+    // Convert class indices to int
+    final classes = classesTensor.map((value) => value.toInt()).toList();
+
+    // Number of detections
+    final numberOfDetections = output[2].first as double;
+
+    // Get classifcation with label
+    final List<String> classification = [];
+    for (int i = 0; i < numberOfDetections; i++) {
+      classification.add(_labels![classes[i]]);
+    }
+
+    log('Outlining objects...');
+    for (var i = 0; i < numberOfDetections; i++) {
+      if (scoresTensor[i] > 0.85) {
+        // Rectangle drawing
+        img.drawRect(
+          imageInput,
+          x1: locations[i][1],
+          y1: locations[i][0],
+          x2: locations[i][3],
+          y2: locations[i][2],
+          color: img.ColorRgb8(0, 255, 0),
+          thickness: 3,
+        );
+
+        // Label drawing
+        img.drawString(
+          imageInput,
+          '${classification[i]} ${(scoresTensor[i] * 100).toInt()}%',
+          font: img.arial14,
+          x: locations[i][1] + 7,
+          y: locations[i][0] + 7,
+          color: img.ColorRgb8(255, 0, 0),
+        );
+      }
+    }
+
+    log('Done.');
+    return img.encodeJpg(imageInput);
+  }
+
 }

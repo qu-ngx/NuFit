@@ -126,4 +126,22 @@ class FoodDetection {
     return img.encodeJpg(imageInput);
   }
 
+  List<List<Object>> _runInference(
+    List<List<List<num>>> imageMatrix,
+  ) {
+    log('Running inference...');
+
+    // Set input tensor [1, 300, 300, 3]
+    final input = [imageMatrix];
+    // Set output tensor Classes: [1, 10], Locations: [1, 10, 4], Number of detections: [1], Scores: [1, 10]
+    final output = {
+      0: [List<num>.filled(10, 0)],
+      1: [List<List<num>>.filled(10, List<num>.filled(4, 0))],
+      2: [0.0],
+      3: [List<num>.filled(10, 0)],
+    };
+    _interpreter!.runForMultipleInputs([input], output);
+    return output.values.toList();
+  }
+
 }

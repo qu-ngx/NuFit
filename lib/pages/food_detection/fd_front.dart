@@ -13,4 +13,6 @@ class FoodML extends StatefulWidget {
   final bool boolLeading;
   const FoodML({super.key, required this.boolLeading});
 
+  @override
+  State<FoodML> createState() => _FoodMLState();
 }

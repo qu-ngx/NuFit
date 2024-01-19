@@ -29,4 +29,19 @@ class _FoodMLState extends State<FoodML> {
 
   // Replace the according food name widget with a more detailed information one
 
+  void navigateToFoodDetails(String? label) {
+    // Access the models of food
+    final planner = context.read<Planner>();
+    final foodList = planner.foodList;
+    int? index = planner.getFoodIndex(label);
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => FoodDetailsPage(
+          food: foodList[index!],
+        ),
+      ),
+    );
+  }
+
 }

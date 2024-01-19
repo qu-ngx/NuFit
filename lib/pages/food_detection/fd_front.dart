@@ -16,3 +16,17 @@ class FoodML extends StatefulWidget {
   @override
   State<FoodML> createState() => _FoodMLState();
 }
+
+class _FoodMLState extends State<FoodML> {
+  final imagePicker = ImagePicker();
+
+  FoodDetection? foodDetection;
+
+  Uint8List? image;
+
+  // This widgetList is a children for line 143
+  List<Widget> widgetList = [];
+
+  // Replace the according food name widget with a more detailed information one
+
+}

@@ -44,4 +44,51 @@ class _FoodMLState extends State<FoodML> {
     );
   }
 
+  Widget foodInfoDropDown(String label, String name, double calories,
+      double fat, double fibers, double carbs, double proteins) {
+    return Expanded(
+      child: Container(
+        height: 515,
+        color: Colors.transparent,
+        child: Expanded(
+          child: Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              title: Text(
+                'Food detected: $name',
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, color: Colors.red),
+              ),
+              children: <Widget>[
+                ListTile(
+                    iconColor: Colors.grey,
+                    title: Text(
+                      "Cal: $calories Fat: $fat Fib: $fibers Carb: $carbs Prot: $proteins",
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 15),
+                    )),
+                const SizedBox(
+                  height: 280,
+                ),
+                Container(
+                  padding: const EdgeInsets.only(
+                      top: 30, left: 55, right: 55, bottom: 22),
+                  child: Column(
+                    children: [
+                      MyButton(
+                          text: "Check in Foodpedia",
+                          onTap: () {
+                            navigateToFoodDetails(label);
+                          }),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
 }

@@ -91,4 +91,10 @@ class _FoodMLState extends State<FoodML> {
     );
   }
 
+  @override
+  void initState() {
+    super.initState();
+    foodDetection = FoodDetection();
+  }
+
 }

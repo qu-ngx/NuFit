@@ -97,4 +97,163 @@ class _FoodMLState extends State<FoodML> {
     foodDetection = FoodDetection();
   }
 
+  @override
+  Widget build(BuildContext context) {
+    final planner = context.read<Planner>();
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.orange,
+        automaticallyImplyLeading: widget.boolLeading,
+        iconTheme: const IconThemeData(color: Colors.white),
+        title: const Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              "AI Food Camera",
+              style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontSize: 25),
+            ),
+          ],
+        ),
+      ),
+      body: SafeArea(
+        child: Expanded(
+          child: Stack(
+            children: [
+              Column(
+                children: <Widget>[
+                  Expanded(
+                    child: Center(
+                      child:
+                          (image != null) ? Image.memory(image!) : Container(),
+                    ),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      if (Platform.isAndroid || Platform.isIOS)
+                        Container(
+                          padding: const EdgeInsets.only(bottom: 15, top: 15),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.orange.shade300,
+                          ),
+                          child: IconButton(
+                            onPressed: () async {
+                              final result = await imagePicker.pickImage(
+                                source: ImageSource.camera,
+                              );
+                              if (result != null) {
+                                image =
+                                    foodDetection!.analyseImage(result.path);
+
+                                String? label;
+                                label =
+                                    foodDetection!.getPredLabel(result.path);
+
+                                // Null handler for label
+                                if (label != null) {
+                                  Food foodItem = planner.showTheFood(label);
+
+                                  String name = foodItem.name;
+
+                                  double calories = foodItem.calories;
+
+                                  double carbs = foodItem.carbs;
+
+                                  double fibers = foodItem.fibers;
+
+                                  double fat = foodItem.fat;
+
+                                  double proteins = foodItem.proteins;
+
+                                  // Removed the first widget list from the widgetlist if widgetlist is non-empty
+                                  if (widgetList.isNotEmpty) {
+                                    widgetList.removeAt(0);
+                                  }
+                                  foodInfoDropDown(label, name, calories, fat,
+                                      fibers, carbs, proteins);
+                                }
+                                setState(() {});
+                              }
+                            },
+                            icon: const Icon(
+                              Icons.camera,
+                              size: 64,
+                              color: Colors.white,
+                            ),
+                            iconSize: 30,
+                          ),
+                        ),
+                      Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.orange.shade300,
+                        ),
+                        child: IconButton(
+                          onPressed: () async {
+                            final result = await imagePicker.pickImage(
+                              source: ImageSource.gallery,
+                            );
+                            if (result != null) {
+                              image = foodDetection!.analyseImage(result.path);
+
+                              String? label;
+                              label = foodDetection!.getPredLabel(result.path);
+
+                              // Null handler for label
+                              if (label != null) {
+                                Food foodItem = planner.showTheFood(label);
+
+                                String name = foodItem.name;
+
+                                double calories = foodItem.calories;
+
+                                double carbs = foodItem.carbs;
+
+                                double fibers = foodItem.fibers;
+
+                                double fat = foodItem.fat;
+
+                                double proteins = foodItem.proteins;
+                                if (widgetList.isNotEmpty) {
+                                  widgetList.removeAt(0);
+                                }
+                                widgetList.add(foodInfoDropDown(label, name,
+                                    calories, fat, fibers, carbs, proteins));
+                              }
+                              setState(() {});
+                            }
+                          },
+                          icon: const Icon(
+                            Icons.photo,
+                            size: 64,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Stack(
+                children: [
+                  Column(
+                    children: [
+                      Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: widgetList),
+                    ],
+                  ),
+                ],
+              ),
+              const Padding(padding: EdgeInsets.only(bottom: 50)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

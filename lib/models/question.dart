@@ -7,4 +7,6 @@ class Question extends StatefulWidget {
   String category;
   Question({super.key, required this.category});
 
+  @override
+  State<Question> createState() => _QuestionState();
 }

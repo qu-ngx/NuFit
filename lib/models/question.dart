@@ -10,3 +10,11 @@ class Question extends StatefulWidget {
   @override
   State<Question> createState() => _QuestionState();
 }
+
+class _QuestionState extends State<Question> {
+  bool show = false;
+  // ignore: non_constant_identifier_names
+  Stream? QuizStream;
+  PageController controller = PageController();
+
+}

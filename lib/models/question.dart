@@ -13,6 +13,11 @@ class Question extends StatefulWidget {
 
 class _QuestionState extends State<Question> {
   bool show = false;
+  getontheload() async {
+    QuizStream = await DatabaseMethods().getCategoryQuiz(widget.category);
+    setState(() {});
+  }
+
   // ignore: non_constant_identifier_names
   Stream? QuizStream;
   PageController controller = PageController();

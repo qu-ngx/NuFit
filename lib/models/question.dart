@@ -18,6 +18,12 @@ class _QuestionState extends State<Question> {
     setState(() {});
   }
 
+  @override
+  void initState() {
+    getontheload();
+    super.initState();
+  }
+
   // ignore: non_constant_identifier_names
   Stream? QuizStream;
   PageController controller = PageController();

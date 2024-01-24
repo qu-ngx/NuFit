@@ -304,4 +304,42 @@ class _QuestionState extends State<Question> {
         });
   }
 
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.orangeAccent,
+      appBar: AppBar(
+        iconTheme: const IconThemeData(color: Colors.white, size: 30),
+        backgroundColor: Colors.orangeAccent,
+        title: Padding(
+          padding: const EdgeInsets.only(left: 83.0),
+          child: Column(
+            children: [
+              Text(
+                widget.category,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 24.0,
+                    fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+        ),
+      ),
+      body: Column(
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(left: 20.0),
+            child: Row(
+              children: [],
+            ),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          Expanded(child: allQuiz()),
+        ],
+      ),
+    );
+  }
 }

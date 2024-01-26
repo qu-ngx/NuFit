@@ -12,4 +12,6 @@ class QuizCard extends StatefulWidget {
     required this.title,
   });
 
+  @override
+  State<QuizCard> createState() => _QuizCardState();
 }

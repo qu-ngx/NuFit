@@ -15,3 +15,6 @@ class QuizCard extends StatefulWidget {
   @override
   State<QuizCard> createState() => _QuizCardState();
 }
+
+class _QuizCardState extends State<QuizCard> {
+}

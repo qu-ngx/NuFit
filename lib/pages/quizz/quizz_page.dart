@@ -7,3 +7,6 @@ class QuizzPage extends StatefulWidget {
   @override
   State<QuizzPage> createState() => _QuizzPageState();
 }
+
+class _QuizzPageState extends State<QuizzPage> {
+}

@@ -17,6 +17,13 @@ class _AddQuizState extends State<AddQuiz> {
   final ImagePicker _picker = ImagePicker();
   File? selectedImage;
 
+  Future getImage() async {
+    var image = await _picker.pickImage(source: ImageSource.gallery);
+
+    selectedImage = File(image!.path);
+    setState(() {});
+  }
+
   String? value;
   // Edit the grid of questions here
   final List<String> quizItems = ['Fat', 'Carbs', 'Fibers', 'Proteins'];

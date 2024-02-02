@@ -12,3 +12,21 @@ class AddQuiz extends StatefulWidget {
   @override
   State<AddQuiz> createState() => _AddQuizState();
 }
+
+class _AddQuizState extends State<AddQuiz> {
+  final ImagePicker _picker = ImagePicker();
+  File? selectedImage;
+
+  String? value;
+  // Edit the grid of questions here
+  final List<String> quizItems = ['Fat', 'Carbs', 'Fibers', 'Proteins'];
+
+  // Does not to init need new because it automatically creates a new instance when called
+  TextEditingController questioncontroller = TextEditingController();
+  TextEditingController option1controller = TextEditingController();
+  TextEditingController option2controller = TextEditingController();
+  TextEditingController option3controller = TextEditingController();
+  TextEditingController option4controller = TextEditingController();
+  TextEditingController optionCorrectController = TextEditingController();
+
+}

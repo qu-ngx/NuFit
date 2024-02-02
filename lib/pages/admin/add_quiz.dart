@@ -9,4 +9,6 @@ import 'package:random_string/random_string.dart';
 class AddQuiz extends StatefulWidget {
   const AddQuiz({super.key});
 
+  @override
+  State<AddQuiz> createState() => _AddQuizState();
 }

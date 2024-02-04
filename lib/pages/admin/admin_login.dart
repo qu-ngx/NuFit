@@ -6,4 +6,6 @@ import 'package:nufit/pages/admin/add_quiz.dart';
 class AdminLogin extends StatefulWidget {
   const AdminLogin({super.key});
 
+  @override
+  State<AdminLogin> createState() => _AdminLoginState();
 }

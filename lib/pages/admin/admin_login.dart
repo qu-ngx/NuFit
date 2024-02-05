@@ -9,3 +9,9 @@ class AdminLogin extends StatefulWidget {
   @override
   State<AdminLogin> createState() => _AdminLoginState();
 }
+
+class _AdminLoginState extends State<AdminLogin> {
+  TextEditingController usernamecontroller = TextEditingController();
+  TextEditingController passwordcontroller = TextEditingController();
+
+}

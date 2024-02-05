@@ -145,4 +145,24 @@ class _AdminLoginState extends State<AdminLogin> {
     );
   }
 
+  // ignore: non_constant_identifier_names
+  Future LoginAdmin() async {
+    FirebaseFirestore.instance.collection("Admin").get().then((snapshot) {
+      // ignore: avoid_function_literals_in_foreach_calls
+      snapshot.docs.forEach((result) {
+        if (result.data()['id'] != usernamecontroller.text.trim() &&
+            result.data()['password'] != usernamecontroller.text.trim()) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+              content: Text(
+            "Your id or password is not correct",
+            style: TextStyle(fontSize: 18.0),
+          )));
+        } else {
+          Route route =
+              MaterialPageRoute(builder: (context) => const AddQuiz());
+          Navigator.pushReplacement(context, route);
+        }
+      });
+    });
+  }
 }

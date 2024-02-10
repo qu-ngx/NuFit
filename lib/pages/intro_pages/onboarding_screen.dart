@@ -11,3 +11,12 @@ class OnBoardingScreen extends StatefulWidget {
   @override
   State<OnBoardingScreen> createState() => _OnBoardingScreenState();
 }
+
+class _OnBoardingScreenState extends State<OnBoardingScreen> {
+  // controller to keep track of which page we're on
+  final PageController _controller = PageController();
+
+  // keep track to see if we are on the last page or not
+  bool onLastPage = false;
+
+}

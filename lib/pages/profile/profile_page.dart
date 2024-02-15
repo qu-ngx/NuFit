@@ -10,3 +10,11 @@ class ProfilePage extends StatefulWidget {
   @override
   State<ProfilePage> createState() => _ProfilePageState();
 }
+
+class _ProfilePageState extends State<ProfilePage> {
+  // Get the current user
+  final currentUser = FirebaseAuth.instance.currentUser!;
+
+  //edit field
+
+}

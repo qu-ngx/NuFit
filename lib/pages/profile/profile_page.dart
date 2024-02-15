@@ -1,0 +1,10 @@
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:nufit/components/loginout_button.dart';
+import 'package:nufit/components/profile_textbox.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+import 'package:nufit/main.dart';
+
+class ProfilePage extends StatefulWidget {
+  const ProfilePage({super.key});
+}

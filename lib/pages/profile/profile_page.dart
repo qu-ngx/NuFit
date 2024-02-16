@@ -22,6 +22,9 @@ class _ProfilePageState extends State<ProfilePage> {
   // Get the current user
   final currentUser = FirebaseAuth.instance.currentUser!;
 
+  // edit field
+  Future<void> editField(String field) async {}
+
   //edit field
 
 }

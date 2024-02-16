@@ -12,6 +12,13 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  void signUserOut() {
+    FirebaseAuth.instance.signOut();
+    GoogleSignIn().disconnect();
+    Navigator.of(context)
+        .push(MaterialPageRoute(builder: (context) => const MyApp()));
+  }
+
   // Get the current user
   final currentUser = FirebaseAuth.instance.currentUser!;
 

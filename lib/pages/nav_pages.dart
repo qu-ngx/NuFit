@@ -10,4 +10,6 @@ class NavPage extends StatefulWidget {
     super.key,
   });
 
+  @override
+  State<NavPage> createState() => _NavPageState();
 }

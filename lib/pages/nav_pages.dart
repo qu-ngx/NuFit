@@ -13,3 +13,14 @@ class NavPage extends StatefulWidget {
   @override
   State<NavPage> createState() => _NavPageState();
 }
+
+class _NavPageState extends State<NavPage> {
+  //// Second Nav Bar
+  // int _page = 0;
+  // final GlobalKey<CurvedNavigationBarState> _bottomNavigationKey = GlobalKey();
+
+  PageController selectedPage = PageController(initialPage: 0);
+
+  final Color _iconColor = Colors.white;
+
+}

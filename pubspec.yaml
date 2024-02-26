@@ -38,3 +38,7 @@ flutter:
    - assets/images/
    - assets/logo/
    - assets/splash/
+flutter_icons:
+  android: "nufit"
+  ios: true
+  image_path: "assets/icons/NuFit.PNG"
